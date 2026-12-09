@@ -26,6 +26,10 @@ updates:
       interval: "cron"
       cronjob: "47 2 * * *"
       timezone: "Etc/UTC"
+    ignore:
+      # Python 3.16 prereleases lack wheels for several required packages.
+      - dependency-name: "python"
+        versions: [">= 3.16.a, < 3.16"]
 
   - package-ecosystem: "docker-compose"
     directory: "/"
