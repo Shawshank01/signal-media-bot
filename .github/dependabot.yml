@@ -21,8 +21,11 @@ updates:
 
   - package-ecosystem: "docker"
     directory: "/"
-    patterns: ["*"]
-    multi-ecosystem-group: "dependencies"
+    # A failing base image update should have its own pull request.
+    schedule:
+      interval: "cron"
+      cronjob: "47 2 * * *"
+      timezone: "Etc/UTC"
 
   - package-ecosystem: "docker-compose"
     directory: "/"
